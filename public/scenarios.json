@@ -1,0 +1,153 @@
+[
+  {
+    "id": "card-block",
+    "kind": "email",
+    "title": "Карта заблокирована",
+    "level": "лёгкий",
+    "isPhishing": true,
+    "parts": [
+      { "id": "from", "slot": "header", "label": "От", "text": "Служба безопасности НордБанка <security@nordbank-support.top>", "danger": true, "why": "Домен nordbank-support.top не совпадает с официальным nordbank.example. Банки пишут только со своего домена." },
+      { "id": "subject", "slot": "header", "label": "Тема", "text": "СРОЧНО!!! Ваша карта будет заблокирована через 2 часа", "danger": true, "why": "Срочность и угроза: мошенник торопит, чтобы вы не успели подумать." },
+      { "id": "greet", "slot": "body", "type": "text", "text": "Уважаемый клиент!", "danger": true, "why": "Обезличенное обращение: настоящий банк знает ваше имя." },
+      { "id": "story", "slot": "body", "type": "text", "text": "Мы зафиксировали подозрительную операцию на сумму 184 000 ₸. Для отмены подтвердите данные карты.", "danger": false, "why": "Сама фраза про подозрительную операцию бывает и в настоящих письмах. Главное — что от вас просят дальше." },
+      { "id": "cvv", "slot": "body", "type": "text", "text": "Укажите номер карты, срок действия и CVV-код в форме по ссылке ниже.", "danger": true, "why": "CVV-код не спрашивает никто, даже банк. Это главный признак кражи данных карты." },
+      { "id": "link", "slot": "body", "type": "link", "text": "http://nordbank-support.top/verify?id=88213", "danger": true, "why": "Ссылка ведёт на чужой домен и без https. Безопаснее открыть приложение банка самостоятельно." },
+      { "id": "sign", "slot": "body", "type": "text", "text": "С уважением, отдел безопасности НордБанка", "danger": false, "why": "Подпись подделать легко, но сама по себе она признаком не является." }
+    ]
+  },
+  {
+    "id": "fake-login",
+    "kind": "site",
+    "title": "Вход в интернет-банк",
+    "level": "средний",
+    "isPhishing": true,
+    "parts": [
+      { "id": "url", "slot": "header", "text": "http://nordbank.example.secure-login.top/auth", "danger": true, "why": "Настоящий домен здесь secure-login.top, а nordbank.example — просто поддомен для маскировки. Нет https." },
+      { "id": "logo", "slot": "body", "type": "heading", "text": "НордБанк Онлайн", "danger": false, "why": "Логотип и название копируются за минуту, по ним сайт не проверить." },
+      { "id": "login", "slot": "body", "type": "input", "text": "Логин или номер телефона", "danger": false, "why": "Поле логина есть на любом сайте входа." },
+      { "id": "pass", "slot": "body", "type": "input", "text": "Пароль", "danger": false, "why": "Пароль спрашивают и настоящие сайты. Опасно вводить его на чужом домене — смотрите адрес." },
+      { "id": "sms", "slot": "body", "type": "input", "text": "Код из SMS и CVV карты", "danger": true, "why": "На странице входа никогда не просят CVV вместе с кодом из SMS." },
+      { "id": "timer", "slot": "body", "type": "badge", "text": "Сессия истечёт через 00:59", "danger": true, "why": "Таймер создаёт искусственную спешку." },
+      { "id": "btn", "slot": "body", "type": "button", "text": "Войти", "danger": false, "why": "Обычная кнопка." }
+    ]
+  },
+  {
+    "id": "delivery",
+    "kind": "email",
+    "title": "Посылка ждёт доплаты",
+    "level": "лёгкий",
+    "isPhishing": true,
+    "parts": [
+      { "id": "from", "slot": "header", "label": "От", "text": "Курьер Стрела <noreply@strela-dostavka.info>", "danger": true, "why": "Домен службы доставки выглядит самодельным. Сверьте его с адресом в приложении, где вы оформляли заказ." },
+      { "id": "subject", "slot": "header", "label": "Тема", "text": "Ваша посылка №KZ4481 задержана на складе", "danger": false, "why": "Номер посылки сам по себе ничего не доказывает, но и не является признаком." },
+      { "id": "order", "slot": "body", "type": "text", "text": "Посылка не может быть доставлена из-за неоплаченной пошлины.", "danger": true, "why": "Классический повод: вы не ждали посылку, а её «задержали»." },
+      { "id": "sum", "slot": "body", "type": "text", "text": "Оплатите всего 390 ₸ в течение 24 часов, иначе посылка вернётся отправителю.", "danger": true, "why": "Маленькая сумма усыпляет бдительность. Цель — данные карты, а не 390 ₸." },
+      { "id": "link", "slot": "body", "type": "link", "text": "https://bit.ly/strela-pay", "danger": true, "why": "Короткая ссылка скрывает настоящий адрес сайта." },
+      { "id": "help", "slot": "body", "type": "text", "text": "Отслеживать посылки можно в нашем мобильном приложении.", "danger": false, "why": "Совет открыть приложение — нормальная фраза." }
+    ]
+  },
+  {
+    "id": "gov-payout",
+    "kind": "email",
+    "title": "Государственная выплата",
+    "level": "средний",
+    "isPhishing": true,
+    "parts": [
+      { "id": "from", "slot": "header", "label": "От", "text": "Единый портал услуг <info@portal-vyplaty.site>", "danger": true, "why": "Госорганы не пишут с доменов вроде .site. Официальный портал открывайте только вручную." },
+      { "id": "subject", "slot": "header", "label": "Тема", "text": "Вам начислена компенсация 85 000 ₸", "danger": true, "why": "Неожиданные деньги — приманка. Вы не подавали заявление." },
+      { "id": "text1", "slot": "body", "type": "text", "text": "По решению комиссии вам положена единовременная выплата.", "danger": false, "why": "Нейтральная фраза." },
+      { "id": "card", "slot": "body", "type": "text", "text": "Для зачисления введите номер карты, CVV и код из SMS на странице получения.", "danger": true, "why": "Для зачисления денег нужен только номер счёта. CVV и код из SMS нужны, чтобы списать деньги." },
+      { "id": "link", "slot": "body", "type": "button", "text": "Получить выплату", "danger": true, "why": "Кнопка ведёт на поддельный сайт." },
+      { "id": "deadline", "slot": "body", "type": "text", "text": "Выплата аннулируется, если не получить её до конца дня.", "danger": true, "why": "Опять срочность." }
+    ]
+  },
+  {
+    "id": "ceo",
+    "kind": "email",
+    "title": "Просьба от «директора»",
+    "level": "средний",
+    "isPhishing": true,
+    "parts": [
+      { "id": "from", "slot": "header", "label": "От", "text": "Директор Асанов Б. <b.asanov.director@gmail-mail.com>", "danger": true, "why": "Руководитель пишет с личного ящика на странном домене вместо рабочей почты." },
+      { "id": "subject", "slot": "header", "label": "Тема", "text": "Конфиденциально", "danger": false, "why": "Тема сама по себе нейтральна, но вместе с текстом настораживает." },
+      { "id": "busy", "slot": "body", "type": "text", "text": "Я на совещании, не могу говорить. Нужна твоя помощь прямо сейчас.", "danger": true, "why": "Отрезает возможность проверить звонком." },
+      { "id": "cards", "slot": "body", "type": "text", "text": "Купи 5 подарочных сертификатов по 20 000 ₸ и пришли фото кодов в ответ.", "danger": true, "why": "Подарочные карты нельзя отследить — любимый способ вывода денег у мошенников." },
+      { "id": "secret", "slot": "body", "type": "text", "text": "Никому в офисе не говори, это сюрприз для партнёров. Деньги верну вечером.", "danger": true, "why": "Просьба держать в секрете мешает вам посоветоваться." },
+      { "id": "sign", "slot": "body", "type": "text", "text": "Отправлено с iPhone", "danger": false, "why": "Подпись устройства ни о чём не говорит." }
+    ]
+  },
+  {
+    "id": "invoice",
+    "kind": "email",
+    "title": "Счёт на оплату",
+    "level": "сложный",
+    "isPhishing": true,
+    "parts": [
+      { "id": "from", "slot": "header", "label": "От", "text": "Бухгалтерия ТОО «Альфа-Снаб» <buh@alfa-snab.example>", "danger": false, "why": "Адрес выглядит нормально — именно поэтому смотрите дальше." },
+      { "id": "reply", "slot": "header", "label": "Ответить", "text": "alfa.snab.buh@protonmail-box.net", "danger": true, "why": "Адрес для ответа отличается от отправителя: ваш ответ уйдёт мошеннику." },
+      { "id": "subject", "slot": "header", "label": "Тема", "text": "Счёт №214 от 02.12 — просрочен", "danger": false, "why": "Обычная тема для делового письма." },
+      { "id": "text", "slot": "body", "type": "text", "text": "Добрый день! Во вложении счёт, просим оплатить сегодня, реквизиты изменились.", "danger": true, "why": "«Реквизиты изменились» — признак подмены получателя платежа. Уточните по телефону, известному заранее." },
+      { "id": "file", "slot": "body", "type": "attachment", "text": "Schet_214.pdf.exe", "danger": true, "why": "Двойное расширение: это программа (.exe), замаскированная под PDF." },
+      { "id": "macro", "slot": "body", "type": "text", "text": "Если файл не открывается, разрешите запуск содержимого.", "danger": true, "why": "Просьба разрешить запуск — так включают вредоносные макросы." }
+    ]
+  },
+  {
+    "id": "prize",
+    "kind": "site",
+    "title": "Розыгрыш смартфона",
+    "level": "лёгкий",
+    "isPhishing": true,
+    "parts": [
+      { "id": "url", "slot": "header", "text": "https://mega-market-prize.win/lucky", "danger": true, "why": "Домен .win и слово prize — сайт создан под акцию. Замок https не значит, что сайт честный." },
+      { "id": "title", "slot": "body", "type": "heading", "text": "Поздравляем! Вы — 1 000 000-й посетитель!", "danger": true, "why": "Вы ни в чём не участвовали, но уже «выиграли»." },
+      { "id": "pay", "slot": "body", "type": "text", "text": "Оплатите только доставку — 1 990 ₸, и смартфон ваш.", "danger": true, "why": "Платный «бесплатный» приз — схема сбора данных карты." },
+      { "id": "count", "slot": "body", "type": "badge", "text": "Осталось 2 приза!", "danger": true, "why": "Искусственный дефицит." },
+      { "id": "reviews", "slot": "body", "type": "text", "text": "Отзывы: «Получила за 2 дня, спасибо!» — Айгерим, 5★", "danger": false, "why": "Отзывы на таком сайте пишет сам мошенник, но сами по себе они не признак." },
+      { "id": "btn", "slot": "body", "type": "button", "text": "Забрать приз", "danger": false, "why": "Обычная кнопка." }
+    ]
+  },
+  {
+    "id": "cloud",
+    "kind": "email",
+    "title": "Облако переполнено",
+    "level": "сложный",
+    "isPhishing": true,
+    "parts": [
+      { "id": "from", "slot": "header", "label": "От", "text": "ОблакоДиск <support@c1oud-disk.example>", "danger": true, "why": "c1oud вместо cloud: цифра 1 вместо буквы l. Подмена символов в домене." },
+      { "id": "subject", "slot": "header", "label": "Тема", "text": "Хранилище заполнено на 99%", "danger": false, "why": "Такие уведомления бывают и настоящими." },
+      { "id": "text", "slot": "body", "type": "text", "text": "Ваши фото будут удалены, если не войти в аккаунт и не подтвердить тариф.", "danger": true, "why": "Угроза потерять данные — давление на эмоции." },
+      { "id": "link", "slot": "body", "type": "link", "text": "https://c1oud-disk.example/login", "danger": true, "why": "Ссылка на тот же поддельный домен." },
+      { "id": "unsub", "slot": "body", "type": "text", "text": "Вы получили это письмо, так как зарегистрированы в сервисе.", "danger": false, "why": "Стандартный текст в конце рассылки." }
+    ]
+  },
+  {
+    "id": "real-notice",
+    "kind": "email",
+    "title": "Уведомление о входе",
+    "level": "сложный",
+    "isPhishing": false,
+    "parts": [
+      { "id": "from", "slot": "header", "label": "От", "text": "НордБанк <notify@nordbank.example>", "danger": false, "why": "Официальный домен банка." },
+      { "id": "subject", "slot": "header", "label": "Тема", "text": "Новый вход в приложение", "danger": false, "why": "Обычное уведомление без угроз." },
+      { "id": "greet", "slot": "body", "type": "text", "text": "Здравствуйте, Аружан!", "danger": false, "why": "Обращение по имени." },
+      { "id": "info", "slot": "body", "type": "text", "text": "Сегодня в 14:02 выполнен вход с устройства Android, г. Алматы.", "danger": false, "why": "Только информация, без просьб." },
+      { "id": "advice", "slot": "body", "type": "text", "text": "Если это были не вы, откройте приложение банка самостоятельно или позвоните по номеру на обороте карты.", "danger": false, "why": "Банк не даёт ссылку, а советует зайти самому — так и должно быть." },
+      { "id": "never", "slot": "body", "type": "text", "text": "Мы никогда не спрашиваем коды из SMS и CVV.", "danger": false, "why": "Правильное напоминание." }
+    ]
+  },
+  {
+    "id": "real-login",
+    "kind": "site",
+    "title": "Настоящая страница входа",
+    "level": "средний",
+    "isPhishing": false,
+    "parts": [
+      { "id": "url", "slot": "header", "text": "https://online.nordbank.example/login", "danger": false, "why": "Домен nordbank.example — официальный, online — его поддомен. Есть https." },
+      { "id": "logo", "slot": "body", "type": "heading", "text": "НордБанк Онлайн", "danger": false, "why": "Название банка." },
+      { "id": "login", "slot": "body", "type": "input", "text": "Логин", "danger": false, "why": "Обычное поле." },
+      { "id": "pass", "slot": "body", "type": "input", "text": "Пароль", "danger": false, "why": "На официальном домене ввод пароля нормален." },
+      { "id": "btn", "slot": "body", "type": "button", "text": "Войти", "danger": false, "why": "Обычная кнопка." },
+      { "id": "note", "slot": "body", "type": "text", "text": "Код подтверждения придёт в SMS после входа. Никому его не сообщайте.", "danger": false, "why": "Правильное предупреждение." }
+    ]
+  }
+]
