@@ -24,9 +24,12 @@ export default function Review({ scenario, marks, answer, result, onRetry, onNex
   return (
     <div className="review">
       <div className={`verdict ${result.verdictOk ? 'ok' : 'bad'}`}>
-        {result.verdictOk ? '✔ Верно!' : '✘ Неверно.'}{' '}
-        {scenario.isPhishing ? 'Это фишинг.' : 'Это настоящее, безопасное сообщение.'}
-        <span className="verdict-score">{result.score} из {result.max} б.</span>
+        <span className="verdict-icon">{result.verdictOk ? '🛡️' : '🎣'}</span>
+        <div>
+          <strong>{result.verdictOk ? 'Верно!' : 'Попался на крючок.'}</strong>
+          <p>{scenario.isPhishing ? 'Это фишинг.' : 'Это настоящее, безопасное сообщение.'}</p>
+        </div>
+        <span className="verdict-score"><b>{result.score}</b>/{result.max}</span>
       </div>
 
       <div className="review-stats">

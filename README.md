@@ -26,18 +26,25 @@
 |---|---|
 | Сценарии из `public/scenarios.json` через `useEffect` + `fetch` | `src/hooks/useScenarios.js` |
 | Состояния loading / error / empty | `src/App.jsx`, `src/components/StatusMessage.jsx` |
-| Компоненты с props (7 шт.) | `src/components/*` |
+| Компоненты с props (9 шт.) | `src/components/*` |
 | `useState`, списки через `map` с `key` | `App.jsx`, `ScenarioList.jsx`, `ScenarioView.jsx`, `Review.jsx` |
 | Форма с контролируемыми полями и проверкой ввода | `src/components/AnswerForm.jsx` |
 | `base` для GitHub Pages | `vite.config.js` |
 
 Компоненты:
-`ScoreBoard` (общий счёт) · `ScenarioList` (список сценариев) · `ScenarioView` (письмо / сайт) ·
+`Hero` (стартовый экран) · `ScoreBoard` (общий счёт) · `ProgressRing` (кольцо прогресса) · `ScenarioList` (список сценариев) · `ScenarioView` (письмо / сайт) ·
 `Zone` (кликабельная зона) · `AnswerForm` (вердикт + объяснение) · `Review` (разбор) ·
 `StatusMessage` (загрузка / ошибка / пусто).
 
 Проверка формы: вердикт обязателен; объяснение — от 20 до 500 символов;
 если выбран «фишинг», нужно отметить хотя бы одну зону.
+
+## Дизайн
+
+Тёмная «кибербез»-тема: фон с сеткой и светящимися пятнами, полупрозрачные панели,
+градиентные акценты, шрифты Unbounded / Manrope / JetBrains Mono. Письма и сайты
+показаны светлыми карточками, как в настоящем почтовике и браузере. Анимации
+отметок и разбора; при включённом «уменьшении движения» в системе анимации отключаются.
 
 ## Запуск
 

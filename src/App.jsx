@@ -6,6 +6,7 @@ import AnswerForm from './components/AnswerForm'
 import Review from './components/Review'
 import ScoreBoard from './components/ScoreBoard'
 import StatusMessage from './components/StatusMessage'
+import Hero from './components/Hero'
 
 // Считает итог по сценарию: +1 за найденную зону, −1 за ложную, +2 за верный вердикт.
 function grade(scenario, marks, verdict) {
@@ -25,6 +26,7 @@ function grade(scenario, marks, verdict) {
 
 export default function App() {
   const { scenarios, loading, error, retry } = useScenarios()
+  const [started, setStarted] = useState(false)
   const [currentId, setCurrentId] = useState(null)
   const [marks, setMarks] = useState({})     // { [scenarioId]: [partId, ...] }
   const [answers, setAnswers] = useState({}) // { [scenarioId]: { verdict, reason } }
@@ -58,15 +60,17 @@ export default function App() {
 
   const resetAll = () => { setMarks({}); setAnswers({}); setResults({}); setCurrentId(scenarios[0].id) }
 
+  if (!started) return <div className="app"><Hero scenarios={scenarios} onStart={() => setStarted(true)} /></div>
+
   return (
-    <>
-      <ScoreBoard results={results} total={scenarios.length} onReset={resetAll} />
+    <div className="app">
+      <ScoreBoard results={results} total={scenarios.length} onReset={resetAll} onHome={() => setStarted(false)} />
       <div className="layout">
         <ScenarioList scenarios={scenarios} currentId={current.id} results={results} onSelect={setCurrentId} />
         <main className="workspace">
-          <div className="task">
-            <h1>{current.title}</h1>
-            <span className="level">Сложность: {current.level}</span>
+          <div className="task" key={current.id}>
+            <span className="eyebrow">Миссия {String(index + 1).padStart(2, '0')} · {current.kind === 'email' ? 'письмо' : 'сайт'}</span>
+            <h1>{current.title} <span className={`level lvl-${current.level}`}>{current.level}</span></h1>
             <p className="task-text">
               {result
                 ? 'Наведите на зону, чтобы увидеть пояснение. Зелёные — найдены, красные — пропущены, жёлтые — ложные срабатывания.'
@@ -74,7 +78,7 @@ export default function App() {
             </p>
           </div>
 
-          <ScenarioView scenario={current} marks={currentMarks} reviewing={Boolean(result)} onToggle={toggle} />
+          <ScenarioView key={current.id} scenario={current} marks={currentMarks} reviewing={Boolean(result)} onToggle={toggle} />
 
           {result ? (
             <Review
@@ -90,6 +94,6 @@ export default function App() {
           )}
         </main>
       </div>
-    </>
+    </div>
   )
 }
