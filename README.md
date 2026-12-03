@@ -43,7 +43,7 @@
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173/antifish-trainer/
+npm run dev       # откроется http://localhost:5173/
 npm run build     # сборка в dist/
 npm run preview   # просмотр сборки
 ```
