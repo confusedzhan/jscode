@@ -58,8 +58,8 @@ npm run preview   # просмотр сборки
 ## Публикация на GitHub Pages
 
 1. Создайте репозиторий `jscode` и отправьте код в ветку `main`.
-2. В репозитории: **Settings → Pages → Source: GitHub Actions**.
-3. Workflow `.github/workflows/deploy.yml` соберёт и опубликует сайт.
+2. Сайт раздаётся из ветки `gh-pages` (Settings → Pages → Source: Deploy from a branch → gh-pages).
+3. При каждом push в `main` workflow `.github/workflows/deploy.yml` собирает проект и обновляет ветку `gh-pages`.
 
 Если репозиторий называется иначе, поменяйте `base` в `vite.config.js` на `/<имя-репозитория>/`.
 
