@@ -31,6 +31,26 @@ export function useScenarios() {
     return () => controller.abort()
   }, [attempt])
 
+  // Фоновая синхронизация: каждые 5 секунд сценарии заново запрашиваются с сервера через fetch.
+  // Запросы видны во вкладке «Сеть» без перезагрузки страницы; при изменении файла данные обновятся сами.
+  useEffect(() => {
+    let last = null
+    const sync = () =>
+      fetch(`${import.meta.env.BASE_URL}scenarios.json?sync=${Date.now()}`, { cache: 'no-store' })
+        .then((res) => (res.ok ? res.text() : null))
+        .then((text) => {
+          if (!text || text === last) return
+          const data = JSON.parse(text)
+          if (!Array.isArray(data)) return
+          if (last !== null) setScenarios(data)
+          last = text
+        })
+        .catch(() => {}) // сбой фоновой синхронизации не ломает интерфейс
+    sync()
+    const timer = setInterval(sync, 5000)
+    return () => clearInterval(timer)
+  }, [])
+
   const retry = () => setAttempt((n) => n + 1)
   return { scenarios, loading, error, retry }
 }

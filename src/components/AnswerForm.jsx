@@ -14,7 +14,7 @@ function validate({ verdict, reason }, marksCount) {
 }
 
 // Форма ответа с контролируемыми полями и проверкой ввода.
-export default function AnswerForm({ marksCount, onSubmit }) {
+export default function AnswerForm({ marksCount, onSubmit, busy = false, serverError = null }) {
   const [values, setValues] = useState({ verdict: '', reason: '' })
   const [submitted, setSubmitted] = useState(false)
   const errors = validate(values, marksCount)
@@ -25,7 +25,7 @@ export default function AnswerForm({ marksCount, onSubmit }) {
   const submit = (e) => {
     e.preventDefault()
     setSubmitted(true)
-    if (Object.keys(errors).length === 0) onSubmit({ verdict: values.verdict, reason: values.reason.trim() })
+    if (!busy && Object.keys(errors).length === 0) onSubmit({ verdict: values.verdict, reason: values.reason.trim() })
   }
 
   return (
@@ -60,7 +60,8 @@ export default function AnswerForm({ marksCount, onSubmit }) {
       {show('marks') && <p className="error">{errors.marks}</p>}
 
       <p className="hint">Отмечено зон: <b>{marksCount}</b></p>
-      <button className="btn btn-primary" type="submit">Проверить</button>
+      {serverError && <p className="error">Не удалось проверить: {serverError}</p>}
+      <button className="btn btn-primary" type="submit" disabled={busy}>{busy ? 'Проверяем…' : 'Проверить'}</button>
     </form>
   )
 }

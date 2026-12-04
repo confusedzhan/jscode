@@ -6,7 +6,8 @@ import AnswerForm from './components/AnswerForm'
 import Review from './components/Review'
 import ScoreBoard from './components/ScoreBoard'
 import StatusMessage from './components/StatusMessage'
-import Hero from './components/Hero'
+import ScamDossier from './components/ScamDossier'
+import { fetchScenario } from './api'
 
 // Считает итог по сценарию: +1 за найденную зону, −1 за ложную, +2 за верный вердикт.
 function grade(scenario, marks, verdict) {
@@ -31,6 +32,8 @@ export default function App() {
   const [marks, setMarks] = useState({})     // { [scenarioId]: [partId, ...] }
   const [answers, setAnswers] = useState({}) // { [scenarioId]: { verdict, reason } }
   const [results, setResults] = useState({}) // { [scenarioId]: итог grade() }
+  const [checking, setChecking] = useState(false)
+  const [checkError, setCheckError] = useState(null)
 
   if (loading) return <StatusMessage type="loading" title="Загружаем сценарии…" />
   if (error) return <StatusMessage type="error" title="Не удалось загрузить сценарии" text={error} onRetry={retry} />
@@ -48,9 +51,20 @@ export default function App() {
       return { ...m, [current.id]: list.includes(partId) ? list.filter((id) => id !== partId) : [...list, partId] }
     })
 
-  const submit = (answer) => {
-    setAnswers((a) => ({ ...a, [current.id]: answer }))
-    setResults((r) => ({ ...r, [current.id]: grade(current, currentMarks, answer.verdict) }))
+  // Проверка ответа: эталон загружается с сервера через fetch, без перезагрузки страницы.
+  const submit = async (answer) => {
+    const id = current.id
+    setChecking(true)
+    setCheckError(null)
+    try {
+      const reference = await fetchScenario(id)
+      setAnswers((a) => ({ ...a, [id]: answer }))
+      setResults((r) => ({ ...r, [id]: grade(reference, currentMarks, answer.verdict) }))
+    } catch (err) {
+      setCheckError(err.message)
+    } finally {
+      setChecking(false)
+    }
   }
 
   const resetScenario = (id) => {
@@ -58,9 +72,17 @@ export default function App() {
     setMarks(drop); setAnswers(drop); setResults(drop)
   }
 
+  // Клик по листу в досье: сразу открываем этот сценарий в тренажёре.
+  const openScenario = (id) => {
+    setCurrentId(id)
+    setStarted(true)
+    window.scrollTo({ top: 0 })
+  }
+
   const resetAll = () => { setMarks({}); setAnswers({}); setResults({}); setCurrentId(scenarios[0].id) }
 
-  if (!started) return <div className="app"><Hero scenarios={scenarios} onStart={() => setStarted(true)} /></div>
+  // Стартовый экран — только досье на весь экран; клик по листу открывает сценарий.
+  if (!started) return <ScamDossier scenarios={scenarios} onPick={openScenario} />
 
   return (
     <div className="app">
@@ -90,7 +112,7 @@ export default function App() {
               onNext={next ? () => setCurrentId(next.id) : null}
             />
           ) : (
-            <AnswerForm key={current.id} marksCount={currentMarks.length} onSubmit={submit} />
+            <AnswerForm key={current.id} marksCount={currentMarks.length} onSubmit={submit} busy={checking} serverError={checkError} />
           )}
         </main>
       </div>
