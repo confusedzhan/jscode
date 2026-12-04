@@ -71,6 +71,11 @@ npm run preview   # просмотр сборки
   результаты хранятся только в состоянии React.
 - Ссылки в сценариях не кликабельны: это просто текст для анализа.
 
+## Авторы
+
+- [confusedzhan](https://github.com/confusedzhan) — Жанахмет Кошербаев
+- [OlkeHACKER](https://github.com/OlkeHACKER)
+
 ## Другие файлы в репозитории
 
 - `week7.zip`, `week9.zip` — работы прошлых недель курса.
