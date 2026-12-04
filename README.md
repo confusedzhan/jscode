@@ -74,7 +74,7 @@ npm run preview   # просмотр сборки
 ## Авторы
 
 - [confusedzhan](https://github.com/confusedzhan) — Жанахмет Кошербаев
-- [OlkeHACKER](https://github.com/OlkeHACKER) — подготовил начальный проект (AntiFish KZ), идея и тема антифишинга, на основе которых сделан тренажёр
+- [OlkeHACKER](https://github.com/OlkeHACKER)
 
 ## Другие файлы в репозитории
 
