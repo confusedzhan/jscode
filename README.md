@@ -2,7 +2,7 @@
 
 **Тема 1.** Мини-проект на React + Vite.
 
-🔗 **Демо:** https://ЛОГИН.github.io/antifish-trainer/ <!-- замените ЛОГИН на свой логин GitHub -->
+🔗 **Демо:** https://confusedzhan.github.io/jscode/
 
 ## Что проверяет проект
 
@@ -57,7 +57,7 @@ npm run preview   # просмотр сборки
 
 ## Публикация на GitHub Pages
 
-1. Создайте репозиторий `antifish-trainer` и отправьте код в ветку `main`.
+1. Создайте репозиторий `jscode` и отправьте код в ветку `main`.
 2. В репозитории: **Settings → Pages → Source: GitHub Actions**.
 3. Workflow `.github/workflows/deploy.yml` соберёт и опубликует сайт.
 
